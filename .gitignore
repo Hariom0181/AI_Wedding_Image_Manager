@@ -1,0 +1,32 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded private images
+storage/events/*
+!storage/events/.gitkeep
+
+storage/selfies/*
+!storage/selfies/.gitkeep
+
+storage/processed/*
+!storage/processed/.gitkeep
+
+# Testing cache
+.pytest_cache/
+.coverage
+
+# IDE settings
+.vscode/

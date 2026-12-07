@@ -1,0 +1,24 @@
+
+# Backend
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+
+# Database
+sqlalchemy
+
+# Image processing
+numpy
+opencv-python
+Pillow
+
+# QR code generation
+qrcode[pil]
+
+# Environment configuration
+python-dotenv
+
+# Testing
+pytest
+httpx
