@@ -4,6 +4,8 @@ from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from database.connection import get_db
+from database.connection import engine, Base
+import database.models
 
 app = FastAPI(
     title="AI Wedding Photo Finder",
@@ -11,6 +13,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+Base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def home():
