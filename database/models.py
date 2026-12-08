@@ -89,6 +89,14 @@ class GuestSession(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     event_id = Column(Integer, ForeignKey("events.id"), nullable=False)
+
+    access_token_hash = Column(
+        String(64),
+        unique=True,
+        index=True,
+        nullable=True
+    )
+
     status = Column(String(30), nullable=False, default="created")
     selfie_temp_path = Column(String(500), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

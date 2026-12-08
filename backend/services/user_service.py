@@ -1,5 +1,6 @@
 
 from sqlalchemy.orm import Session
+from backend.services.password_service import hash_password
 
 from database.repositories.user_repository import (
     create_user as repo_create_user,
@@ -36,6 +37,21 @@ def create_user(
         role=role
     )
 
+def register_user(
+    db: Session,
+    name: str,
+    email: str,
+    password: str
+):
+    password_hash = hash_password(password)
+
+    return create_user(
+        db=db,
+        name=name,
+        email=email,
+        password_hash=password_hash,
+        role="photographer"
+    )
 
 def get_user(db: Session, user_id: int):
     return repo_get_user_by_id(db, user_id)

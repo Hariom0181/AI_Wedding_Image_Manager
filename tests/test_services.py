@@ -171,7 +171,7 @@ def test_all_service_operations(db):
     assert get_embedding_vector(db, embedding.id) == sample_embedding
 
     # 5. GUEST SESSION SERVICE
-    guest = create_guest_session(
+    guest , guest_token = create_guest_session(
         db,
         event_id=event.id
     )

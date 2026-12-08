@@ -1,11 +1,16 @@
 
-from fastapi import FastAPI
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
-from database.connection import get_db
-from database.connection import engine, Base
+from backend.routes.event_routes import router as event_router
+from backend.routes.face_embedding_routes import router as face_embedding_router
+from backend.routes.guest_session_routes import router as guest_session_router
+
+from database.connection import get_db, engine, Base
 import database.models
+
+from backend.routes.user_routes import router as user_router
+from backend.routes.photo_routes import router as photo_router
 
 app = FastAPI(
     title="AI Wedding Photo Finder",
@@ -13,7 +18,18 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
+# Initialize database tables
 Base.metadata.create_all(bind=engine)
+
+
+# Register API routers
+app.include_router(user_router)
+app.include_router(event_router)
+app.include_router(photo_router)
+app.include_router(face_embedding_router)
+app.include_router(guest_session_router)
+
 
 @app.get("/")
 def home():
@@ -29,9 +45,11 @@ def health_check():
         "status": "healthy"
     }
 
+
 @app.get("/health/database")
 def database_health(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
+
     return {
         "database": "connected",
         "status": "healthy"

@@ -4,6 +4,7 @@ fastapi
 uvicorn[standard]
 python-multipart
 pydantic-settings
+pwdlib[argon2]
 
 # Database
 sqlalchemy
@@ -22,3 +23,10 @@ python-dotenv
 # Testing
 pytest
 httpx
+
+
+#other
+PyJWT
+
+#email
+email-validator
