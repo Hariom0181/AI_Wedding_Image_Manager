@@ -5,6 +5,7 @@ from sqlalchemy import (
     String,
     DateTime,
     ForeignKey,
+    Float,
     Text,
     UniqueConstraint
 )
@@ -12,6 +13,7 @@ from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from database.connection import Base
+from datetime import datetime , timezone
 
 
 # 1. User Model
@@ -103,3 +105,42 @@ class GuestSession(Base):
     expires_at = Column(DateTime(timezone=True), nullable=True)
 
     event = relationship("Event", back_populates="guest_sessions")
+    
+class GuestSessionMatch(Base):
+
+    __tablename__ = "guest_session_matches"
+
+    __table_args__ = (
+        UniqueConstraint(
+            "guest_session_id",
+            "photo_id",
+            name="uq_guest_session_photo"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    guest_session_id = Column(
+        Integer,
+        ForeignKey("guest_sessions.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    photo_id = Column(
+        Integer,
+        ForeignKey("photos.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    similarity = Column(
+        Float,
+        nullable=False
+    )
+
+    created_at = Column(
+    DateTime(timezone=True),
+    default=lambda: datetime.now(timezone.utc),
+    nullable=False
+)

@@ -14,7 +14,7 @@ from database.repositories.event_repository import (
 )
 
 from database.repositories.user_repository import get_user_by_id
-
+from database.repositories.photo_repository import get_photos_by_event
 
 def create_event(
     db: Session,
@@ -99,3 +99,46 @@ def delete_event(db: Session, event_id: int):
         )
 
     return repo_delete_event(db, event_id)
+
+
+
+def refresh_event_gallery_status(db: Session, event_id: int):
+    """
+    Recalculate and update the overall gallery status
+    using the processing statuses of all event photos.
+    """
+
+    photos = get_photos_by_event(db, event_id)
+
+    if not photos:
+        gallery_status = "created"
+
+    else:
+        photo_statuses = [
+            photo.processing_status for photo in photos
+        ]
+
+        if any(
+            status in {"pending", "processing"}
+            for status in photo_statuses
+        ):
+            gallery_status = "processing"
+
+        elif "failed" in photo_statuses:
+            gallery_status = "failed"
+
+        elif all(
+            status == "completed"
+            for status in photo_statuses
+        ):
+            gallery_status = "ready"
+
+        else:
+            # Unknown status: do not mark the gallery ready.
+            gallery_status = "processing"
+
+    return update_event(
+        db,
+        event_id,
+        gallery_status=gallery_status
+    )

@@ -33,3 +33,19 @@ class GuestSelfieUploadResponse(BaseModel):
 
 class GuestSessionCreatedResponse(GuestSessionResponse):
     access_token: str
+
+
+
+class GuestPhotoMatchResponse(BaseModel):
+    photo_id: int
+    similarity: float
+    original_filename: str
+    file_size: int | None = None
+    uploaded_at: datetime | None = None
+
+
+class GuestMatchingResultsResponse(BaseModel):
+    session_id: int
+    status: str
+    total_matches: int
+    matches: list[GuestPhotoMatchResponse]

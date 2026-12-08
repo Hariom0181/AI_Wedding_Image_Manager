@@ -15,7 +15,7 @@ from PIL import Image
 
 from backend.services.photo_service import create_photo
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status ,   BackgroundTasks
 from sqlalchemy.orm import Session
 
 from database.connection import get_db
@@ -26,7 +26,9 @@ from backend.schemas.photo_schema import PhotoResponse
 from backend.services.photo_service import get_photos_by_event
 from backend.services.event_service import get_event
 from backend.services.photo_service import get_photo
-
+from backend.services.ai_processing_service import (
+    process_photo_in_background
+)
 
 router = APIRouter(
     prefix="/photos",
@@ -112,6 +114,7 @@ def get_photo_details(
 )
 def upload_event_photo(
     event_id: int,
+    background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user)
@@ -179,6 +182,10 @@ def upload_event_photo(
             original_filename=original_filename,
             storage_path=str(storage_path),
             file_size=file_size
+        )
+        background_tasks.add_task(
+            process_photo_in_background,
+            new_photo.id
         )
 
         return new_photo
