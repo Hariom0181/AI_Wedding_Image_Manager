@@ -30,3 +30,8 @@ PyJWT
 
 #email
 email-validator
+
+
+#AI models
+insightface
+onnxruntime

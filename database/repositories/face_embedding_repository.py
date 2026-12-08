@@ -8,7 +8,8 @@ def create_face_embedding(
     photo_id: int,
     face_index: int,
     model_name: str,
-    embedding_json: str
+    embedding_json: str,
+    commit: bool = True
 ):
     embedding = FaceEmbedding(
         photo_id=photo_id,
@@ -18,8 +19,12 @@ def create_face_embedding(
     )
 
     db.add(embedding)
-    db.commit()
-    db.refresh(embedding)
+
+    if commit:
+        db.commit()
+        db.refresh(embedding)
+    else:
+        db.flush()
 
     return embedding
 
@@ -45,7 +50,11 @@ def get_embeddings_by_event(db: Session, event_id: int):
     )
 
 
-def delete_embeddings_by_photo(db: Session, photo_id: int):
+def delete_embeddings_by_photo(
+    db: Session,
+    photo_id: int,
+    commit: bool = True
+):
     embeddings = get_embeddings_by_photo(db, photo_id)
 
     if not embeddings:
@@ -56,7 +65,10 @@ def delete_embeddings_by_photo(db: Session, photo_id: int):
     for embedding in embeddings:
         db.delete(embedding)
 
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()
 
     return count
 

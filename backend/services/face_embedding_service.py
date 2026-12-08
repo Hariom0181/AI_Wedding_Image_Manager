@@ -20,7 +20,8 @@ def create_face_embedding(
     photo_id: int,
     face_index: int,
     model_name: str,
-    embedding
+    embedding,
+    commit: bool = True
 ):
     # Verify that the photo exists
     photo = get_photo_by_id(db, photo_id)
@@ -58,7 +59,8 @@ def create_face_embedding(
         photo_id=photo_id,
         face_index=face_index,
         model_name=model_name.strip(),
-        embedding_json=embedding_json
+        embedding_json=embedding_json,
+        commit=commit
     )
 
 
@@ -83,8 +85,16 @@ def get_embedding_vector(db: Session, embedding_id: int):
     return json.loads(embedding.embedding_json)
 
 
-def delete_embeddings_by_photo(db: Session, photo_id: int):
-    return repo_delete_embeddings_by_photo(db, photo_id)
+def delete_embeddings_by_photo(
+    db: Session,
+    photo_id: int,
+    commit: bool = True
+):
+    return repo_delete_embeddings_by_photo(
+        db=db,
+        photo_id=photo_id,
+        commit=commit
+    )
 
 
 def delete_embedding(db: Session, embedding_id: int):
