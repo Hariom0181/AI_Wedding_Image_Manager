@@ -31,3 +31,20 @@ storage/processed/*
 
 # IDE settings
 .vscode/
+
+# Additional environment and secret files
+.env.*
+!.env.example
+
+# Database journals and backups
+*.db-journal
+*.bak
+*.backup
+
+# AI model files and caches
+*.onnx
+.insightface/
+
+# Build and test artifacts
+.pytest_cache/
+htmlcov/

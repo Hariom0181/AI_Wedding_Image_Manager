@@ -1,129 +1,549 @@
-
-/* =========================================
-   AI WEDDING - PHOTOGRAPHER STYLES
-   ========================================= */
-
-
-/* 1. Authentication page layout */
+/* =====================================================
+   AI WEDDING V2 — PHOTOGRAPHER AUTHENTICATION
+   ===================================================== */
 
 .auth-container {
     min-height: 100vh;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 30px 16px;
 
-    background: linear-gradient(
-        135deg,
-        #f5f3ff,
-        #ede9fe,
-        #f8fafc
-    );
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(141, 120, 157, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(198, 166, 117, 0.13),
+            transparent 35%
+        ),
+        #111116;
 }
 
+/* Authentication card */
 
-/* 2. Authentication card */
-
-.auth-card {
+.auth-container .auth-card {
     width: 100%;
     max-width: 440px;
 
-    background-color: #ffffff;
+    padding: 38px;
 
-    padding: 36px;
+    background: linear-gradient(
+        145deg,
+        #fffaf2,
+        #f3eadc
+    );
 
-    border-radius: 16px;
+    color: #493a2c;
 
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(198, 166, 117, 0.35);
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(198, 166, 117, 0.08);
 }
 
+/* Header */
 
-/* 3. Authentication header */
-
-.auth-header {
+.auth-container .auth-header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
 }
 
-
-.auth-header h1 {
-    font-size: 30px;
-    font-weight: 800;
-
-    color: var(--primary-color);
-
+.auth-container .auth-header h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #725333;
     margin-bottom: 8px;
 }
 
-
-.auth-header p {
-    color: var(--text-secondary);
+.auth-container .auth-header p {
+    color: #817365;
     font-size: 14px;
 }
 
+/* Form */
 
-/* 4. Authentication form */
-
-.auth-card .form-group {
-    margin-bottom: 20px;
+.auth-container .auth-card .form-group {
+    margin-bottom: 21px;
 }
 
-
-.auth-card .form-label {
-    color: var(--text-primary);
-}
-
-
-.auth-card .form-control {
-    min-height: 45px;
-}
-
-
-/* 5. Authentication button */
-
-.auth-card .btn {
-    min-height: 46px;
-    margin-top: 8px;
-}
-
-
-/* 6. Footer */
-
-.auth-footer {
-    text-align: center;
-    margin-top: 24px;
-
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-
-.auth-footer a {
-    color: var(--primary-color);
-
+.auth-container .auth-card .form-label {
+    display: block;
+    color: #493a2c !important;
     font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
 
+.auth-container .auth-card .form-control {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 15px;
+
+    background: #f4ecdf !important;
+    color: #493a2c !important;
+
+    border: 1px solid #d9cbb8 !important;
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    box-shadow: none;
+}
+
+.auth-container .auth-card .form-control::placeholder {
+    color: #978878 !important;
+    opacity: 1;
+}
+
+.auth-container .auth-card .form-control:focus {
+    background: #fffaf2 !important;
+    color: #493a2c !important;
+
+    border-color: #b99564 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(198, 166, 117, 0.18) !important;
+}
+
+/* Login button */
+
+.auth-container .auth-card .btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #c6a675,
+        #a98555
+    ) !important;
+
+    color: #211a12 !important;
+
+    border: none !important;
+    border-radius: 10px;
+
+    font-weight: 700;
+}
+
+.auth-container .auth-card .btn:hover {
+    background: linear-gradient(
+        135deg,
+        #d9bc91,
+        #bd9b69
+    ) !important;
+}
+
+/* Footer */
+
+.auth-container .auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #75695d !important;
+}
+
+.auth-container .auth-footer p {
+    color: #75695d !important;
+}
+
+.auth-container .auth-footer a {
+    color: #987344 !important;
+    font-weight: 700;
     text-decoration: none;
 }
 
-
-.auth-footer a:hover {
+.auth-container .auth-footer a:hover {
+    color: #70502c !important;
     text-decoration: underline;
 }
 
+/* Alerts */
 
-/* 7. Responsive design */
+.auth-container .alert {
+    color: inherit;
+}
+
+/* Responsive */
 
 @media (max-width: 480px) {
-
-    .auth-card {
-        padding: 25px 20px;
+    .auth-container .auth-card {
+        padding: 27px 21px;
+        border-radius: 16px;
     }
 
-    .auth-header h1 {
-        font-size: 26px;
+    .auth-container .auth-header h1 {
+        font-size: 29px;
     }
-
 }
+
+/* =====================================================
+   AI WEDDING V2 — REAL EDITORIAL STICKERS
+   Photographer login page
+   ===================================================== */
+
+.auth-container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Keep the card above the decorations */
+.auth-container .auth-card {
+    position: relative;
+    z-index: 3;
+}
+
+/* Shared sticker positioning */
+.auth-sticker {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 9px 7px rgba(0, 0, 0, 0.32))
+        drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+
+/* Vintage camera — upper left */
+.auth-sticker-camera {
+    width: 125px;
+    top: calc(50% - 245px);
+    left: calc(50% - 285px);
+    transform: rotate(-13deg);
+}
+
+/* Gold wax seal — upper right */
+.auth-sticker-seal {
+    width: 100px;
+    top: calc(50% - 230px);
+    left: calc(50% + 190px);
+    transform: rotate(12deg);
+}
+
+/* Botanical sprig — lower right */
+.auth-sticker-botanical {
+    width: 105px;
+    top: calc(50% + 145px);
+    left: calc(50% + 190px);
+    transform: rotate(15deg);
+}
+
+/* CSS Polaroid — lower left */
+.auth-sticker-polaroid {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+
+    width: 112px;
+    height: 140px;
+
+    top: calc(50% + 140px);
+    left: calc(50% - 285px);
+
+    padding: 8px 8px 22px;
+
+    background: #f5eddf;
+    border: 3px solid #fffaf1;
+    border-radius: 3px;
+
+    box-shadow:
+        0 9px 7px rgba(0, 0, 0, 0.32),
+        0 2px 2px rgba(0, 0, 0, 0.18);
+
+    transform: rotate(-11deg);
+}
+
+/* Polaroid photograph area */
+.auth-sticker-polaroid::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            160deg,
+            transparent 48%,
+            rgba(45, 65, 48, 0.8) 49%
+        ),
+        linear-gradient(
+            25deg,
+            #75816c 0%,
+            #b6a68a 48%,
+            #e4cda9 100%
+        );
+}
+
+/* Desktop and tablet positioning */
+@media (max-width: 700px) {
+
+    .auth-sticker-camera {
+        width: 78px;
+        top: 25px;
+        left: 12px;
+    }
+
+    .auth-sticker-seal {
+        width: 65px;
+        top: 32px;
+        left: auto;
+        right: 12px;
+    }
+
+    .auth-sticker-botanical {
+        width: 68px;
+        top: auto;
+        bottom: 20px;
+        left: auto;
+        right: 12px;
+    }
+
+    .auth-sticker-polaroid {
+        width: 76px;
+        height: 96px;
+        top: auto;
+        bottom: 20px;
+        left: 12px;
+        padding: 5px 5px 15px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .auth-sticker {
+        opacity: 0.85;
+    }
+
+    .auth-sticker-camera,
+    .auth-sticker-seal {
+        width: 55px;
+    }
+
+    .auth-sticker-botanical {
+        width: 50px;
+    }
+
+    .auth-sticker-polaroid {
+        width: 60px;
+        height: 78px;
+    }
+}
+
+
+/* ========================================
+   PHOTOGRAPHER DASHBOARD — HERO BANNER
+======================================== */
+
+.photographer-dashboard .dashboard-hero {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    background: #17161c;
+    isolation: isolate;
+}
+
+.photographer-dashboard .dashboard-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    z-index: -2;
+}
+
+.photographer-dashboard .dashboard-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17, 17, 22, 0.94) 0%,
+            rgba(17, 17, 22, 0.72) 45%,
+            rgba(17, 17, 22, 0.18) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(17, 17, 22, 0.35),
+            transparent 55%
+        );
+    z-index: -1;
+}
+
+.photographer-dashboard .dashboard-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.photographer-dashboard .dashboard-hero-eyebrow {
+    color: #c6a675;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.photographer-dashboard .dashboard-hero-content h1 {
+    color: #f5eee3;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0 0 16px;
+}
+
+.photographer-dashboard .dashboard-hero-content p {
+    max-width: 480px;
+    color: rgba(245, 238, 227, 0.78);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Responsive hero banner */
+
+@media (max-width: 768px) {
+    .photographer-dashboard .dashboard-hero {
+        height: 300px;
+    }
+
+    .photographer-dashboard .dashboard-hero-content {
+        padding: 35px 24px;
+    }
+
+    .photographer-dashboard .dashboard-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(17, 17, 22, 0.92),
+            rgba(17, 17, 22, 0.55)
+        );
+    }
+}
+
+@media (max-width: 480px) {
+    .photographer-dashboard .dashboard-hero {
+        height: 270px;
+    }
+
+    .photographer-dashboard .dashboard-hero-content {
+        padding: 28px 20px;
+    }
+
+    .photographer-dashboard .dashboard-hero-content p {
+        font-size: 0.85rem;
+    }
+}
+
+
+
+/* ========================================
+   DASHBOARD EVENT CARD IMAGES
+======================================== */
+
+.photographer-dashboard .event-card {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.photographer-dashboard .event-card-image {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: center 60%;
+}
+
+.photographer-dashboard .event-card .card-title,
+.photographer-dashboard .event-card .text-muted,
+.photographer-dashboard .event-card p,
+.photographer-dashboard .event-card .status-badge,
+.photographer-dashboard .event-card .btn {
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.photographer-dashboard .event-card .card-title {
+    margin-top: 18px;
+}
+
+.photographer-dashboard .event-card .btn {
+    margin-bottom: 18px;
+    align-self: flex-start;
+}
+
+@media (max-width: 480px) {
+    .photographer-dashboard .event-card-image {
+        height: 190px;
+    }
+}
+
+
+/* ========================================
+   PHOTOGRAPHER REGISTRATION PAGE
+======================================== */
+
+.photographer-register .auth-container {
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+.photographer-register .auth-card {
+    max-width: 460px;
+    width: 100%;
+    padding: 38px 36px;
+}
+
+.photographer-register .auth-header h1 {
+    font-size: 2.3rem;
+}
+
+.photographer-register .auth-header p {
+    margin-bottom: 28px;
+}
+
+.photographer-register #register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.photographer-register #register-form .form-group {
+    margin-bottom: 0;
+}
+
+.photographer-register #register-button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+}
+
+.photographer-register .auth-footer {
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .photographer-register .auth-card {
+        padding: 30px 22px;
+    }
+}
+

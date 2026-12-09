@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,41 +5,30 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Photographer Dashboard | AI Wedding</title>
 
     <!-- Bootstrap CSS -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Shared CSS -->
-    <link
-        rel="stylesheet"
-        href="/frontend/shared/css/common.css"
-    >
+    <link rel="stylesheet" href="/frontend/shared/css/common.css">
 
     <!-- Photographer CSS -->
-    <link
-        rel="stylesheet"
-        href="/frontend/photographer/css/photographer.css"
-    >
+    <link rel="stylesheet" href="/frontend/photographer/css/photographer.css">
 
 </head>
 
 
-<body>
+<body class="photographer-dashboard">
 
     <!-- Navigation bar -->
     <nav class="navbar navbar-expand-lg bg-white border-bottom">
 
         <div class="container-fluid px-4">
 
-            <a class="navbar-brand fw-bold"
-               href="/frontend/photographer/dashboard.html">
+            <a class="navbar-brand fw-bold" href="/frontend/photographer/dashboard.html">
 
                 AI Wedding
 
@@ -49,19 +37,14 @@
 
             <div class="d-flex align-items-center gap-3">
 
-                <span id="photographer-name"
-                      class="text-muted">
+                <span id="photographer-name" class="text-muted">
 
                     Photographer
 
                 </span>
 
 
-                <button
-                    type="button"
-                    id="logout-button"
-                    class="btn btn-danger"
-                >
+                <button type="button" id="logout-button" class="btn btn-danger">
                     Logout
                 </button>
 
@@ -70,7 +53,26 @@
         </div>
 
     </nav>
+    <!-- Dashboard Hero Banner -->
+    <section class="dashboard-hero">
+        <img src="/frontend/photographer/assets/dashboard-hero.jpg" alt="Elegant wedding celebration"
+            class="dashboard-hero-image">
 
+        <div class="dashboard-hero-overlay"></div>
+
+        <div class="dashboard-hero-content">
+            <span class="dashboard-hero-eyebrow">
+                YOUR CREATIVE SPACE
+            </span>
+
+            <h1>Every Moment,<br>Beautifully Managed.</h1>
+
+            <p>
+                Manage your events, organize your memories,
+                and make every celebration unforgettable.
+            </p>
+        </div>
+    </section>
 
     <!-- Main dashboard -->
     <main class="container py-4">
@@ -93,11 +95,7 @@
             </div>
 
 
-            <button
-                type="button"
-                id="toggle-event-form"
-                class="btn btn-primary"
-            >
+            <button type="button" id="toggle-event-form" class="btn btn-primary">
                 + Create Event
             </button>
 
@@ -184,8 +182,7 @@
 
 
         <!-- Create event form -->
-        <section id="event-form-container"
-                 class="card mb-4 hidden">
+        <section id="event-form-container" class="card mb-4 hidden">
 
             <h2 class="card-title">
                 Create New Event
@@ -196,60 +193,39 @@
 
                 <div class="form-group">
 
-                    <label for="event-name"
-                           class="form-label">
+                    <label for="event-name" class="form-label">
 
                         Event Name
 
                     </label>
 
-                    <input
-                        type="text"
-                        id="event-name"
-                        class="form-control"
-                        placeholder="Enter wedding event name"
-                        minlength="2"
-                        maxlength="150"
-                        required
-                    >
+                    <input type="text" id="event-name" class="form-control" placeholder="Enter wedding event name"
+                        minlength="2" maxlength="150" required>
 
                 </div>
 
 
                 <div class="form-group">
 
-                    <label for="event-date"
-                           class="form-label">
+                    <label for="event-date" class="form-label">
 
                         Event Date and Time (Optional)
 
                     </label>
 
-                    <input
-                        type="datetime-local"
-                        id="event-date"
-                        class="form-control"
-                    >
+                    <input type="datetime-local" id="event-date" class="form-control">
 
                 </div>
 
 
                 <div class="d-flex gap-2">
 
-                    <button
-                        type="submit"
-                        id="create-event-button"
-                        class="btn btn-primary"
-                    >
+                    <button type="submit" id="create-event-button" class="btn btn-primary">
                         Create Event
                     </button>
 
 
-                    <button
-                        type="button"
-                        id="cancel-event-button"
-                        class="btn btn-secondary"
-                    >
+                    <button type="button" id="cancel-event-button" class="btn btn-secondary">
                         Cancel
                     </button>
 
@@ -270,11 +246,7 @@
                     My Events
                 </h2>
 
-                <button
-                    type="button"
-                    id="refresh-events-button"
-                    class="btn btn-secondary"
-                >
+                <button type="button" id="refresh-events-button" class="btn btn-secondary">
                     Refresh
                 </button>
 
@@ -282,8 +254,7 @@
 
 
             <!-- Event loading indicator -->
-            <div id="events-loading"
-                 class="loading hidden">
+            <div id="events-loading" class="loading hidden">
 
                 <div class="spinner"></div>
 
@@ -295,15 +266,13 @@
 
 
             <!-- Event cards will be inserted here -->
-            <div id="events-container"
-                 class="row g-3">
+            <div id="events-container" class="row g-3">
 
             </div>
 
 
             <!-- Empty state -->
-            <div id="empty-events"
-                 class="card text-center hidden">
+            <div id="empty-events" class="card text-center hidden">
 
                 <h3>
                     No Events Yet
@@ -322,10 +291,7 @@
 
 
     <!-- Dashboard JavaScript -->
-    <script
-        type="module"
-        src="/frontend/photographer/js/dashboard.js"
-    ></script>
+    <script type="module" src="/frontend/photographer/js/dashboard.js"></script>
 
 </body>
 

@@ -1,37 +1,58 @@
 
-/* =========================================
-   AI WEDDING - SHARED STYLESHEET
-   ========================================= */
+/* =====================================================
+   AI WEDDING V2 — GLOBAL DESIGN SYSTEM
+   Theme: Dark Luxury + Aurora + Soft Clay
+   ===================================================== */
 
-/* 1. Global variables */
+/* 1. DESIGN TOKENS */
 
 :root {
-    --primary-color: #7c3aed;
-    --primary-hover: #6d28d9;
+    color-scheme: dark;
 
-    --secondary-color: #64748b;
+    --primary-color: #c6a675;
+    --primary-hover: #d9bc91;
+    --primary-soft: rgba(198, 166, 117, 0.13);
 
-    --success-color: #16a34a;
-    --danger-color: #dc2626;
-    --warning-color: #d97706;
-    --info-color: #0284c7;
+    --secondary-color: #a8a3aa;
 
-    --background-color: #f8fafc;
-    --surface-color: #ffffff;
+    --success-color: #91a99b;
+    --danger-color: #d98282;
+    --warning-color: #d6b477;
+    --info-color: #91afc5;
 
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
+    --background-color: #111116;
+    --surface-color: #1c1b22;
+    --surface-elevated: #24232b;
+    --surface-soft: #292832;
 
-    --border-color: #e2e8f0;
+    --text-primary: #f0e7d8;
+    --text-secondary: #aaa4ac;
+    --text-muted: #817c86;
 
-    --border-radius: 10px;
-    --card-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    --border-color: rgba(240, 231, 216, 0.10);
+    --border-strong: rgba(240, 231, 216, 0.18);
 
-    --transition: 0.2s ease;
+    --border-radius: 16px;
+    --border-radius-lg: 22px;
+
+    --card-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    --gold-glow:
+        0 0 25px rgba(198, 166, 117, 0.12);
+
+    --transition: 0.25s ease;
+
+    --font-body:
+        "Segoe UI", Arial, sans-serif;
+
+    --font-display:
+        Georgia, "Times New Roman", serif;
 }
 
 
-/* 2. Basic reset */
+/* 2. GLOBAL RESET */
 
 * {
     margin: 0;
@@ -39,62 +60,160 @@
     box-sizing: border-box;
 }
 
-
 html {
     scroll-behavior: smooth;
 }
 
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--background-color);
+    min-height: 100vh;
+    font-family: var(--font-body);
+    background:
+        radial-gradient(
+            ellipse at 15% 0%,
+            rgba(141, 120, 157, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 15%,
+            rgba(198, 166, 117, 0.055),
+            transparent 30%
+        ),
+        var(--background-color);
+
     color: var(--text-primary);
-    line-height: 1.6;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: rgba(198, 166, 117, 0.35);
+    color: #fff;
+}
+
+a {
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-hover);
 }
 
 
-/* 3. Common containers */
+/* 3. TYPOGRAPHY */
 
-.container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    line-height: 1.25;
 }
 
+h1, .page-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+}
 
 .page-title {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 600;
+    margin-bottom: 10px;
 }
-
 
 .page-description {
     color: var(--text-secondary);
-    margin-bottom: 24px;
+    margin-bottom: 26px;
+    font-size: 0.96rem;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
 }
 
 
-/* 4. Cards */
+/* 4. CONTAINERS */
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 22px;
+}
+
+
+/* 5. NAVIGATION */
+
+.navbar,
+.navbar-light,
+.navbar-dark {
+    background: rgba(24, 23, 29, 0.92) !important;
+    border-color: var(--border-color) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.navbar-brand {
+    color: var(--text-primary) !important;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.025em;
+}
+
+.navbar-brand:hover {
+    color: var(--primary-color) !important;
+}
+
+.navbar .nav-link {
+    color: var(--text-secondary);
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary-color);
+}
+
+.border-bottom {
+    border-color: var(--border-color) !important;
+}
+
+
+/* 6. CARDS — SOFT CLAY SURFACES */
 
 .card {
-    background-color: var(--surface-color);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.035),
+            transparent 55%
+        ),
+        var(--surface-color);
+
+    color: var(--text-primary);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
     box-shadow: var(--card-shadow);
     padding: 24px;
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
 }
 
-
 .card-title {
-    font-size: 20px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
     font-weight: 600;
     margin-bottom: 16px;
 }
 
+.card-body {
+    color: var(--text-primary);
+}
 
-/* 5. Buttons */
+
+/* 7. BUTTONS */
 
 .btn {
     display: inline-flex;
@@ -102,195 +221,247 @@ body {
     justify-content: center;
     gap: 8px;
 
-    padding: 10px 18px;
+    padding: 11px 20px;
 
-    border: none;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
 
-    font-size: 14px;
+    font-size: 0.9rem;
     font-weight: 600;
 
     cursor: pointer;
     text-decoration: none;
 
-    transition: var(--transition);
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
 }
 
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
 
 .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
-
 .btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+    background: linear-gradient(
+        135deg,
+        #c6a675,
+        #a98555
+    );
+    border-color: transparent;
+    color: #171411;
+    box-shadow: 0 5px 18px rgba(198, 166, 117, 0.14);
 }
-
 
 .btn-primary:hover:not(:disabled) {
-    background-color: var(--primary-hover);
+    background: linear-gradient(
+        135deg,
+        #d9bc91,
+        #c6a675
+    );
+    color: #171411;
+    box-shadow: var(--gold-glow);
 }
-
 
 .btn-secondary {
-    background-color: #e2e8f0;
+    background: var(--surface-elevated);
     color: var(--text-primary);
+    border-color: var(--border-strong);
 }
 
+.btn-secondary:hover:not(:disabled) {
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+}
 
 .btn-success {
-    background-color: var(--success-color);
-    color: white;
+    background: #496557;
+    color: #e1f0e6;
 }
-
 
 .btn-danger {
-    background-color: var(--danger-color);
-    color: white;
+    background: #713e43;
+    color: #ffe4e4;
 }
-
 
 .btn-block {
     width: 100%;
 }
 
-
-/* 6. Forms */
-
-.form-group {
-    margin-bottom: 18px;
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
 }
 
+
+/* 8. FORMS */
+
+.form-group {
+    margin-bottom: 20px;
+}
 
 .form-label {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
     font-weight: 600;
-    font-size: 14px;
+    font-size: 0.9rem;
 }
 
-
-.form-control {
+.form-control,
+.form-select {
     width: 100%;
-    padding: 11px 13px;
+    min-height: 46px;
+    padding: 11px 14px;
 
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
+    color: var(--text-primary);
+    background-color: var(--surface-elevated);
 
-    font-size: 14px;
-    background-color: white;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+
+    font-size: 0.92rem;
 
     outline: none;
     transition: var(--transition);
 }
 
-
-.form-control:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+.form-control::placeholder {
+    color: var(--text-muted);
 }
 
+.form-control:focus,
+.form-select:focus {
+    color: var(--text-primary);
+    background-color: var(--surface-elevated);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(198, 166, 117, 0.13);
+}
 
-.form-control:disabled {
-    background-color: #f1f5f9;
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--surface-soft);
+    color: var(--text-muted);
     cursor: not-allowed;
 }
 
+.form-control[type="file"] {
+    padding: 9px;
+}
 
-/* 7. Alerts */
+.form-control[type="file"]::file-selector-button {
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    border: 0;
+    border-radius: 7px;
+    padding: 7px 12px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+
+/* 9. ALERTS */
 
 .alert {
-    padding: 12px 16px;
-    border-radius: 8px;
-    margin-bottom: 16px;
-    font-size: 14px;
+    padding: 14px 17px;
+    border-radius: 11px;
+    margin-bottom: 17px;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
 }
-
 
 .alert-success {
-    background-color: #dcfce7;
-    color: #166534;
+    background: rgba(85, 130, 103, 0.16);
+    border-color: rgba(145, 169, 155, 0.25);
+    color: #b9d8c5;
 }
-
 
 .alert-danger {
-    background-color: #fee2e2;
-    color: #991b1b;
+    background: rgba(160, 70, 78, 0.15);
+    border-color: rgba(217, 130, 130, 0.25);
+    color: #f0b0b0;
 }
-
 
 .alert-warning {
-    background-color: #fef3c7;
-    color: #92400e;
+    background: rgba(180, 140, 70, 0.15);
+    border-color: rgba(214, 180, 119, 0.25);
+    color: #e9ce9d;
 }
-
 
 .alert-info {
-    background-color: #e0f2fe;
-    color: #075985;
+    background: rgba(80, 125, 155, 0.15);
+    border-color: rgba(145, 175, 197, 0.25);
+    color: #b6d4e8;
 }
 
 
-/* 8. Status badges */
+/* 10. STATUS BADGES */
 
 .status-badge {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
 }
-
 
 .status-ready {
-    background-color: #dcfce7;
-    color: #166534;
+    background: rgba(91, 145, 111, 0.17);
+    color: #a9d1b4;
 }
-
 
 .status-processing {
-    background-color: #dbeafe;
-    color: #1e40af;
+    background: rgba(100, 140, 180, 0.17);
+    color: #a9c9e5;
 }
-
 
 .status-failed {
-    background-color: #fee2e2;
-    color: #991b1b;
+    background: rgba(180, 80, 80, 0.17);
+    color: #efaaaa;
 }
-
 
 .status-pending {
-    background-color: #fef3c7;
-    color: #92400e;
+    background: rgba(180, 145, 85, 0.17);
+    color: #e5c995;
 }
 
 
-/* 9. Loading indicator */
+/* 11. LOADING */
 
 .loading {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 20px;
+    gap: 11px;
+    padding: 24px;
     color: var(--text-secondary);
 }
 
-
 .spinner {
-    width: 22px;
-    height: 22px;
-
-    border: 3px solid #e2e8f0;
+    width: 23px;
+    height: 23px;
+    border: 3px solid var(--border-strong);
     border-top-color: var(--primary-color);
-
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
 
+.spinner-border {
+    border-color: var(--border-strong);
+    border-right-color: var(--primary-color);
+}
 
 @keyframes spin {
     to {
@@ -299,61 +470,72 @@ body {
 }
 
 
-/* 10. Utility classes */
+/* 12. BOOTSTRAP UTILITY OVERRIDES */
+
+.bg-white {
+    background-color: var(--surface-color) !important;
+}
+
+.bg-light {
+    background-color: var(--surface-elevated) !important;
+}
+
+.text-dark {
+    color: var(--text-primary) !important;
+}
+
+.border {
+    border-color: var(--border-color) !important;
+}
+
+
+/* 13. UTILITY CLASSES */
 
 .text-center {
     text-align: center;
 }
 
-
-.text-muted {
-    color: var(--text-secondary);
-}
-
-
 .hidden {
     display: none !important;
 }
 
-
-.mt-1 {
-    margin-top: 8px;
-}
-
-
-.mt-2 {
-    margin-top: 16px;
-}
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
 
 
-.mb-1 {
-    margin-bottom: 8px;
-}
-
-
-.mb-2 {
-    margin-bottom: 16px;
-}
-
-
-/* 11. Responsive layout */
+/* 14. RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
-
     .container {
-        padding: 14px;
+        padding: 15px;
     }
 
     .page-title {
-        font-size: 23px;
+        font-size: 2rem;
     }
 
     .card {
         padding: 18px;
+        border-radius: 13px;
     }
 
     .btn {
-        padding: 10px 14px;
+        padding: 10px 15px;
     }
 
+    .navbar-brand {
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

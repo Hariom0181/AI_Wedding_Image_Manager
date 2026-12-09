@@ -200,46 +200,49 @@ function updateStatistics(events) {
    5. DISPLAY EVENT CARDS
    ========================================= */
 
+
 function displayEvents(events) {
 
     eventsContainer.replaceChildren();
 
     if (events.length === 0) {
-
         showElement(emptyEvents);
-
         return;
-
     }
 
     hideElement(emptyEvents);
 
+    // Sample thumbnails used for visual presentation.
+    const eventImages = [
+        "/frontend/photographer/assets/event-wedding-01.jpeg",
+        "/frontend/photographer/assets/event-wedding-02.jpeg",
+        "/frontend/photographer/assets/event-wedding-03.jpeg"
+    ];
 
-    events.forEach(event => {
+    events.forEach((event, index) => {
 
         const column = document.createElement("div");
-
         column.className = "col-12 col-md-6 col-lg-4";
 
-
         const card = document.createElement("div");
+        card.className = "card h-100 event-card";
 
-        card.className = "card h-100";
+        // Event thumbnail.
+        const thumbnail = document.createElement("img");
 
+        thumbnail.className = "event-card-image";
+        thumbnail.src = eventImages[index % eventImages.length];
+        thumbnail.alt = "Decorative wedding event preview";
+        thumbnail.loading = "lazy";
 
         // Event name.
         const title = document.createElement("h3");
-
         title.className = "card-title";
-
         title.textContent = event.event_name;
-
 
         // Event date.
         const date = document.createElement("p");
-
         date.className = "text-muted";
-
         date.textContent = event.event_date
             ? formatDate(event.event_date, {
                 hour: "2-digit",
@@ -247,13 +250,10 @@ function displayEvents(events) {
             })
             : "Date not specified";
 
-
         // Photo count.
         const photoCount = document.createElement("p");
-
         photoCount.textContent =
             `Total Photos: ${event.photos.length}`;
-
 
         // Gallery status.
         const status = document.createElement("span");
@@ -274,19 +274,17 @@ function displayEvents(events) {
                 .replaceAll("_", " ")
                 .toUpperCase();
 
-
         // Manage event button.
         const manageButton = document.createElement("a");
 
         manageButton.className = "btn btn-primary mt-2";
-
         manageButton.textContent = "Manage Event";
 
         manageButton.href =
             `/frontend/photographer/event-details.html?id=${encodeURIComponent(event.id)}`;
 
-
         card.append(
+            thumbnail,
             title,
             date,
             photoCount,
@@ -295,7 +293,6 @@ function displayEvents(events) {
         );
 
         column.appendChild(card);
-
         eventsContainer.appendChild(column);
 
     });
