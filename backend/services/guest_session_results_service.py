@@ -58,6 +58,7 @@ def get_guest_session_matching_results(
     return {
         "session_id": session.id,
         "status": session.status,
+        "failure_reason": session.failure_reason,
         "total_matches": len(results),
         "matches": results,
     }

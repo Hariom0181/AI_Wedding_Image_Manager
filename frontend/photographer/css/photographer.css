@@ -1,0 +1,129 @@
+
+/* =========================================
+   AI WEDDING - PHOTOGRAPHER STYLES
+   ========================================= */
+
+
+/* 1. Authentication page layout */
+
+.auth-container {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 16px;
+
+    background: linear-gradient(
+        135deg,
+        #f5f3ff,
+        #ede9fe,
+        #f8fafc
+    );
+}
+
+
+/* 2. Authentication card */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+
+    background-color: #ffffff;
+
+    padding: 36px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 3. Authentication header */
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+
+.auth-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+
+    color: var(--primary-color);
+
+    margin-bottom: 8px;
+}
+
+
+.auth-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* 4. Authentication form */
+
+.auth-card .form-group {
+    margin-bottom: 20px;
+}
+
+
+.auth-card .form-label {
+    color: var(--text-primary);
+}
+
+
+.auth-card .form-control {
+    min-height: 45px;
+}
+
+
+/* 5. Authentication button */
+
+.auth-card .btn {
+    min-height: 46px;
+    margin-top: 8px;
+}
+
+
+/* 6. Footer */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+
+.auth-footer a {
+    color: var(--primary-color);
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* 7. Responsive design */
+
+@media (max-width: 480px) {
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-header h1 {
+        font-size: 26px;
+    }
+
+}

@@ -47,5 +47,6 @@ class GuestPhotoMatchResponse(BaseModel):
 class GuestMatchingResultsResponse(BaseModel):
     session_id: int
     status: str
+    failure_reason: str | None = None
     total_matches: int
     matches: list[GuestPhotoMatchResponse]

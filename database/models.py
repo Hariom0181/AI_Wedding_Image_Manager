@@ -103,6 +103,7 @@ class GuestSession(Base):
     selfie_temp_path = Column(String(500), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     expires_at = Column(DateTime(timezone=True), nullable=True)
+    failure_reason = Column(String(500), nullable=True)
 
     event = relationship("Event", back_populates="guest_sessions")
     

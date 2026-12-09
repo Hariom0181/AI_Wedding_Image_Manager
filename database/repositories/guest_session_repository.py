@@ -98,3 +98,20 @@ def update_guest_session_selfie_path(
     db.refresh(session)
 
     return session
+
+def update_guest_session_failure_reason(
+    db: Session,
+    session_id: int,
+    failure_reason: str | None
+):
+    session = get_guest_session_by_id(db, session_id)
+
+    if not session:
+        return None
+
+    session.failure_reason = failure_reason
+
+    db.commit()
+    db.refresh(session)
+
+    return session

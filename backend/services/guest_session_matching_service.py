@@ -11,6 +11,7 @@ from backend.services.guest_session_service import (
     get_guest_session,
     update_guest_session_status,
     save_guest_selfie_path,
+    save_guest_session_failure_reason,
 )
 from backend.services.guest_matching_service import GuestMatchingService
 
@@ -68,6 +69,11 @@ def process_guest_session_matches(
             session_id=session_id,
             status="processing",
         )
+        save_guest_session_failure_reason(
+            db=db,
+            session_id=session_id,
+            failure_reason=None,
+        )
 
         # Find matching photos for this event.
         result = matching_service.find_matching_photos(
@@ -114,19 +120,26 @@ def process_guest_session_matches(
 
         return result
 
-    except Exception:
+    except Exception as error:
         db.rollback()
 
         try:
+            save_guest_session_failure_reason(
+                db=db,
+                session_id=session_id,
+                failure_reason=str(error)[:500],
+            )
+
             update_guest_session_status(
                 db=db,
                 session_id=session_id,
                 status="failed",
             )
+
         except Exception:
             db.rollback()
             logger.exception(
-                "Could not mark guest session %s as failed.",
+                "Could not update failure details for guest session %s.",
                 session_id,
             )
 

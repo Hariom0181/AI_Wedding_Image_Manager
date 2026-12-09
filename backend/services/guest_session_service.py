@@ -12,7 +12,8 @@ from database.repositories.guest_session_repository import (
     update_guest_session_status as repo_update_guest_session_status,
     delete_guest_session as repo_delete_guest_session ,
     get_guest_session_by_token_hash,
-    update_guest_session_selfie_path
+    update_guest_session_selfie_path,
+    update_guest_session_failure_reason,
 )
 
 from database.repositories.event_repository import get_event_by_id
@@ -182,4 +183,14 @@ def save_guest_selfie_path(
         db=db,
         session_id=session_id,
         selfie_temp_path=selfie_temp_path
+        )
+def save_guest_session_failure_reason(
+    db: Session,
+    session_id: int,
+    failure_reason: str | None,
+):
+    return update_guest_session_failure_reason(
+        db=db,
+        session_id=session_id,
+        failure_reason=failure_reason,
     )
